@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>web-labs :: 01-auth</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #ddd; }
+    th { background: #f4f4f4; }
+    .easy { color: #2e7d32; font-weight: bold; }
+    .medium { color: #ef6c00; font-weight: bold; }
+    .hard { color: #c62828; font-weight: bold; }
+    a { text-decoration: none; color: #1565c0; }
+    a:hover { text-decoration: underline; }
+    code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>web-labs :: 01-auth (Login/Signup)</h1>
+  <p>Each row is a separate running instance on its own port. Start the ones you want with their <code>run.sh</code>, then click through here.</p>
+
+  <table>
+    <tr><th>Lab</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>
+    <tr>
+      <td>01 — SQLi Login Bypass</td>
+      <td><a class="easy" href="http://localhost:8001/login">8001</a></td>
+      <td><a class="medium" href="http://localhost:8002/login">8002</a></td>
+      <td><a class="hard" href="http://localhost:8003/login">8003</a></td>
+    </tr>
+    <tr>
+      <td>02 — User Enumeration</td>
+      <td><a class="easy" href="http://localhost:8101/login">8101</a></td>
+      <td><a class="medium" href="http://localhost:8102/login">8102</a></td>
+      <td><a class="hard" href="http://localhost:8103/login">8103</a></td>
+    </tr>
+    <tr>
+      <td>03 — Brute Force / No Rate Limit</td>
+      <td><a class="easy" href="http://localhost:8201/login">8201</a></td>
+      <td><a class="medium" href="http://localhost:8202/login">8202</a></td>
+      <td><a class="hard" href="http://localhost:8203/login">8203</a></td>
+    </tr>
+    <tr>
+      <td>04 — Session Fixation</td>
+      <td><a class="easy" href="http://localhost:8301/login">8301</a></td>
+      <td><a class="medium" href="http://localhost:8302/login">8302</a></td>
+      <td><a class="hard" href="http://localhost:8303/login">8303</a></td>
+    </tr>
+    <tr>
+      <td>05 — JWT alg:none / Weak Secret / Algorithm Confusion</td>
+      <td><a class="easy" href="http://localhost:8401/login">8401</a></td>
+      <td><a class="medium" href="http://localhost:8402/login">8402</a></td>
+      <td><a class="hard" href="http://localhost:8403/login">8403</a></td>
+    </tr>
+    <tr>
+      <td>06 — 2FA/OTP Bypass</td>
+      <td><a class="easy" href="http://localhost:8501/login">8501</a></td>
+      <td><a class="medium" href="http://localhost:8502/login">8502</a></td>
+      <td><a class="hard" href="http://localhost:8503/login">8503</a></td>
+    </tr>
+    <tr>
+      <td>07 — Password Reset (Token / Host Header Poisoning)</td>
+      <td><a class="easy" href="http://localhost:8601/forgot-password">8601</a></td>
+      <td><a class="medium" href="http://localhost:8602/forgot-password">8602</a></td>
+      <td><a class="hard" href="http://localhost:8603/forgot-password">8603</a></td>
+    </tr>
+    <tr>
+      <td>08 — Mass Assignment (Signup Role Escalation)</td>
+      <td><a class="easy" href="http://localhost:8701/signup">8701</a></td>
+      <td><a class="medium" href="http://localhost:8702/signup">8702</a></td>
+      <td><a class="hard" href="http://localhost:8703/signup">8703</a></td>
+    </tr>
+    <tr>
+      <td>09 — OAuth Login CSRF / Code Theft</td>
+      <td><a class="easy" href="http://localhost:8801/login">8801</a></td>
+      <td><a class="medium" href="http://localhost:8802/login">8802</a></td>
+      <td><a class="hard" href="http://localhost:8803/login">8803</a></td>
+    </tr>
+    <tr>
+    <tr>
+      <td>10 — Open Redirect</td>
+      <td><a class="easy" href="http://localhost:8901/login">8901</a></td>
+      <td><a class="medium" href="http://localhost:8902/login">8902</a></td>
+      <td><a class="hard" href="http://localhost:8903/login">8903</a></td>
+    </tr>
+    <tr>
+      <td>11 — Account Takeover (OAuth Injection / Email)</td>
+      <td><a class="easy" href="http://localhost:9001/login">9001</a></td>
+      <td><a class="medium" href="http://localhost:9002/login">9002</a></td>
+      <td><a class="hard" href="http://localhost:9003/login">9003</a></td>
+    </tr>
+    <tr>
+      <td>12 — Clickjacking</td>
+      <td><a class="easy" href="http://localhost:9101/simulate-victim-session">9101</a></td>
+      <td><a class="medium" href="http://localhost:9102/simulate-victim-session">9102</a></td>
+      <td><a class="hard" href="http://localhost:9103/simulate-victim-session">9103</a></td>
+    </tr>
+    <tr>
+      <td><b>Boss — SocialConnect</b></td>
+      <td colspan="3"><a href="http://localhost:9000">9000</a> — chains SQLi + Mass Assignment + JWT + OAuth bugs into a full account takeover</td>
+    </tr>
+    <tr>
+      <td>10 — Open Redirect</td>
+      <td><a class="easy" href="http://localhost:8901/login">8901</a></td>
+      <td><a class="medium" href="http://localhost:8902/login">8902</a></td>
+      <td><a class="hard" href="http://localhost:8903/login">8903</a></td>
+    </tr>
+    <tr>
+      <td>11 — Account Takeover (Identity Injection / Email)</td>
+      <td><a class="easy" href="http://localhost:9001/login">9001</a></td>
+      <td><a class="medium" href="http://localhost:9002/login">9002</a></td>
+      <td><a class="hard" href="http://localhost:9003/simulate-victim-session">9003</a></td>
+    </tr>
+    <tr>
+      <td>12 — Clickjacking</td>
+      <td><a class="easy" href="http://localhost:9101/simulate-victim-session">9101</a></td>
+      <td><a class="medium" href="http://localhost:9102/simulate-victim-session">9102</a></td>
+      <td><a class="hard" href="http://localhost:9103/simulate-victim-session">9103</a></td>
+    </tr>
+    <tr>
+      <td><b>Boss — SocialConnect</b></td>
+      <td colspan="3"><a href="http://localhost:9000/login">9000</a> — chains multiple auth bugs from this category</td>
+    </tr>
+  </table>
+
+  <p><i>Note: only labs you've actually started with their <code>run.sh</code> will respond — this page is just a static map, not a launcher.</i></p>
+</body>
+</html>
