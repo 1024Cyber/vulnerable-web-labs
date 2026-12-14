@@ -1,0 +1,11 @@
+{
+  "name": "idor-param-bypass-easy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 05-idor :: 04-parameter-based-bypass (easy)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

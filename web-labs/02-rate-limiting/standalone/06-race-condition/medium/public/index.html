@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Transfer Lab</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:60px auto;}
+button{padding:8px 16px;margin:4px;}</style></head>
+<body>
+<h1>Race Condition — Balance Transfer</h1>
+<p>Alice has $100. Transfer $90 to attacker twice in parallel — should fail but doesn't.</p>
+<p>Balances: <a href="/api/balances">/api/balances</a></p>
+<button onclick="transfer()">Single transfer</button>
+<button onclick="race()">Race 10 transfers in parallel</button>
+<pre id="r"></pre>
+<script>
+const body='from=alice&to=attacker&amount=90';
+const opts={method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body};
+async function transfer(){
+  const r=await fetch('/api/transfer',opts);
+  document.getElementById('r').textContent=JSON.stringify(await r.json(),null,2);
+}
+async function race(){
+  const results=await Promise.all(Array.from({length:10},()=>fetch('/api/transfer',{...opts}).then(r=>r.json())));
+  document.getElementById('r').textContent=JSON.stringify(results,null,2);
+}
+</script>
+</body></html>

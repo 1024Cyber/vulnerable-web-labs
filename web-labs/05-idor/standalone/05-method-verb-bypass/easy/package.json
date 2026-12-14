@@ -1,0 +1,11 @@
+{
+  "name": "idor-method-verb-easy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 05-idor :: 05-method-verb-bypass (easy)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

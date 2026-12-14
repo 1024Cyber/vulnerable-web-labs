@@ -1,0 +1,15 @@
+{
+  "name": "sqli-login-bypass-easy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 01-auth :: SQLi Login Bypass (Easy)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "sql.js": "^1.10.3"
+  }
+}

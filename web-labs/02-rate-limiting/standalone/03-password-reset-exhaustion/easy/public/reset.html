@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Reset Password</title>
+<style>body{font-family:sans-serif;max-width:400px;margin:80px auto;}
+input{display:block;width:100%;padding:8px;margin-bottom:12px;box-sizing:border-box;}
+button{padding:8px 16px;}</style></head>
+<body>
+  <h1>Reset Password</h1>
+  <form method="POST" action="/reset">
+    <input type="text" name="token" placeholder="Reset code">
+    <input type="password" name="newpass" placeholder="New password" value="hacked123">
+    <button>Reset</button>
+  </form>
+</body></html>

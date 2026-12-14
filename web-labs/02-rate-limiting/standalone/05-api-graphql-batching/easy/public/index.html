@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>ShopAPI Easy</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:60px auto;}
+input,button{padding:8px;margin:4px;}</style></head>
+<body>
+<h1>ShopAPI — No Rate Limit</h1>
+<p>Enumerate products 1–1000. One has a flag. <code>GET /api/product/:id</code></p>
+<p>Or search: <code>GET /api/search?q=term</code></p>
+<p>Stats: <a href="/stats">/stats</a></p>
+<div><input id="id" type="number" value="1" min="1" max="1000">
+<button onclick="go()">Fetch product</button></div>
+<pre id="r"></pre>
+<script>
+async function go(){
+  const r=await fetch('/api/product/'+document.getElementById('id').value);
+  const d=await r.json(); document.getElementById('r').textContent=JSON.stringify(d,null,2);
+}
+</script>
+</body></html>

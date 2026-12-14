@@ -1,0 +1,4 @@
+TODO before launch:
+- remove /api/debug/users (temporary key: debug123)
+- rotate staging DB creds
+- update onboarding doc

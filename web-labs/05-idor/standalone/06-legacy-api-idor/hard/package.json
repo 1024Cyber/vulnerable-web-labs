@@ -1,0 +1,11 @@
+{
+  "name": "idor-legacy-api-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 05-idor :: 06-legacy-api-idor (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

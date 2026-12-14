@@ -1,0 +1,11 @@
+{
+  "name": "bl-06-password-reset-logic-flaw-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 08-business-logic :: 06-password-reset-logic-flaw (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "api-data-exposure-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 07-api :: 01-excessive-data-exposure (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

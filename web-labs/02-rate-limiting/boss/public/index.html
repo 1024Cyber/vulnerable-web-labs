@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>ThrottleBank</title>
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#0d1117;color:#c9d1d9;max-width:800px;margin:40px auto;padding:0 16px;}
+h1{color:#388bfd;} h2{color:#c9d1d9;border-bottom:1px solid #30363d;padding-bottom:6px;}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:20px;margin:16px 0;}
+.stage{border-left:3px solid #388bfd;padding:8px 14px;margin:8px 0;background:#0d1f3c;}
+.flag{background:#0f2d1a;border:1px solid #2ea043;padding:12px;border-radius:4px;font-family:monospace;color:#3fb950;}
+code{background:#21262d;padding:2px 6px;border-radius:3px;font-size:0.9em;}
+button{padding:8px 16px;background:#238636;border:none;color:#fff;border-radius:4px;cursor:pointer;margin:4px;}
+pre{background:#0d1117;border:1px solid #30363d;padding:12px;border-radius:4px;overflow-x:auto;font-size:0.85em;}
+a{color:#388bfd;}
+</style>
+</head>
+<body>
+<h1>🏦 ThrottleBank</h1>
+<p>A fintech API with three chained rate-limiting vulnerabilities. Chain them all to drain the account.</p>
+
+<div class="card">
+  <h2>Attack Chain</h2>
+  <div class="stage">Stage 1 — Credential Stuffing: <code>POST /api/login</code> has no rate limit</div>
+  <div class="stage">Stage 2 — OTP Brute Force: <code>POST /api/verify-otp</code> has no rate limit</div>
+  <div class="stage">Stage 3 — TOCTOU Race: <code>POST /api/transfer</code> check and deduct are non-atomic</div>
+  <p>Final flag appears when <code>attacker_balance ≥ 500</code> in <a href="/api/status">/api/status</a></p>
+</div>
+
+<div class="card">
+  <h2>API Reference</h2>
+  <pre>POST /api/login         { username, password }
+POST /api/verify-otp    { otp }              (requires tb_sess cookie)
+POST /api/transfer      { transfer_token, amount, to }  (requires tb_sess cookie)
+GET  /api/status        — current balances and chain progress</pre>
+  <p>Known accounts: <code>jdoe / letmein123</code> (balance: 500) | <code>victim / sunshine99</code> (balance: 1000)</p>
+  <p>Point Burp Suite at your browser — all three bugs are visible in the traffic.</p>
+</div>
+
+<div class="card">
+  <h2>Live Status</h2>
+  <pre id="status">Loading...</pre>
+  <button onclick="loadStatus()">Refresh</button>
+</div>
+
+<div class="card">
+  <h2>Quick Actions (for understanding the flow)</h2>
+  <button onclick="login()">Login (jdoe/letmein123)</button>
+  <button onclick="verify()">Verify OTP</button>
+  <input id="otp" placeholder="4-digit OTP from server console" style="padding:6px;background:#0d1117;border:1px solid #30363d;color:#c9d1d9;border-radius:4px;">
+  <input id="token" placeholder="transfer_token from verify" style="padding:6px;background:#0d1117;border:1px solid #30363d;color:#c9d1d9;border-radius:4px;width:260px;">
+  <button onclick="transfer()">Transfer $490</button>
+  <button onclick="raceTransfer()">Race Transfer (15 parallel)</button>
+  <pre id="result"></pre>
+</div>
+
+<script>
+let transferToken = '';
+
+async function loadStatus() {
+  const r = await fetch('/api/status');
+  document.getElementById('status').textContent = JSON.stringify(await r.json(), null, 2);
+}
+
+async function login() {
+  const r = await fetch('/api/login', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({username:'jdoe', password:'letmein123'})
+  });
+  document.getElementById('result').textContent = JSON.stringify(await r.json(), null, 2);
+}
+
+async function verify() {
+  const otp = document.getElementById('otp').value;
+  const r = await fetch('/api/verify-otp', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({otp})
+  });
+  const d = await r.json();
+  if (d.transfer_token) { transferToken = d.transfer_token; document.getElementById('token').value = d.transfer_token; }
+  document.getElementById('result').textContent = JSON.stringify(d, null, 2);
+}
+
+async function transfer() {
+  const token = document.getElementById('token').value || transferToken;
+  const r = await fetch('/api/transfer', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({transfer_token: token, amount: 490, to: 'attacker'})
+  });
+  document.getElementById('result').textContent = JSON.stringify(await r.json(), null, 2);
+  loadStatus();
+}
+
+async function raceTransfer() {
+  const token = document.getElementById('token').value || transferToken;
+  const results = await Promise.all(Array.from({length:15}, () =>
+    fetch('/api/transfer', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({transfer_token: token, amount: 490, to: 'attacker'})
+    }).then(r => r.json())
+  ));
+  document.getElementById('result').textContent = JSON.stringify(results, null, 2);
+  loadStatus();
+}
+
+loadStatus();
+</script>
+</body>
+</html>

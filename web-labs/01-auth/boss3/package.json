@@ -1,0 +1,11 @@
+{
+  "name": "resetme-boss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 01-auth :: ResetMe (boss) — user enum + predictable token + OTP resend leak + Host header injection chain",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "api-mass-assignment-medium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 07-api :: 02-mass-assignment (medium)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

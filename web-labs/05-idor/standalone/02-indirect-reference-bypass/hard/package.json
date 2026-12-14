@@ -1,0 +1,11 @@
+{
+  "name": "idor-indirect-ref-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 05-idor :: 02-indirect-reference-bypass (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

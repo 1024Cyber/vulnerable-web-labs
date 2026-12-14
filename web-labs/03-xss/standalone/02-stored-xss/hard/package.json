@@ -1,0 +1,13 @@
+{
+  "name": "xss-stored-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 03-xss :: Stored XSS — Hard",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsdom": "^24.0.0",
+    "tough-cookie": "^4.1.3"
+  }
+}

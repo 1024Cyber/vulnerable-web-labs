@@ -1,0 +1,11 @@
+{
+  "name": "megastore-boss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 08-business-logic :: MegaStore (boss) — price manipulation -> workflow bypass -> self-approval chain",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

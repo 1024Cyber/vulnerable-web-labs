@@ -1,0 +1,11 @@
+{
+  "name": "api-06-parameter-type-confusion-easy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 07-api :: 06-parameter-type-confusion (easy)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

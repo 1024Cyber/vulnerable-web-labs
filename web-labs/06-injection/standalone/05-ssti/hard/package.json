@@ -1,0 +1,11 @@
+{
+  "name": "inj-ssti-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 06-injection :: 05-ssti (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Sign Up</title>
+<style>body{font-family:sans-serif;max-width:450px;margin:80px auto;} input{display:block;width:100%;padding:8px;margin-bottom:12px;box-sizing:border-box;} button{padding:8px 16px;}</style>
+</head>
+<body>
+  <h1>Create Account</h1>
+  <p>This form only sends username/password — the API accepts more than the form shows.</p>
+  <form id="signupForm">
+    <input type="text" id="username" placeholder="username">
+    <input type="password" id="password" placeholder="password">
+    <button type="button" onclick="signup()">Sign Up</button>
+  </form>
+  <pre id="result"></pre>
+  <script>
+    async function signup() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const res = await fetch('/api/signup', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ username, password })
+      });
+      document.getElementById('result').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

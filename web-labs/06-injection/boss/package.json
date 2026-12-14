@@ -1,0 +1,12 @@
+{
+  "name": "reportvault-boss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 06-injection :: ReportVault (boss) — SQLi -> command injection -> SSTI RCE chain",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sql.js": "^1.10.3"
+  }
+}

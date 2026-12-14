@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>2FA Verification</title>
+<style>
+body { font-family: sans-serif; max-width: 450px; margin: 80px auto; }
+input { display: block; width: 100%; padding: 8px; margin-bottom: 12px; box-sizing: border-box; }
+button { padding: 8px 16px; margin-right: 8px; }
+</style></head>
+<body>
+  <h1>Enter your 2FA code</h1>
+  <p>2-digit code (check server console for testing normal flow).</p>
+  <form id="verifyForm">
+    <input type="text" id="otp" placeholder="00-99" maxlength="2">
+    <button type="button" onclick="verify()">Verify</button>
+    <button type="button" onclick="resend()">Resend code</button>
+  </form>
+  <pre id="result"></pre>
+  <script>
+    function getUsername() {
+      return new URLSearchParams(window.location.search).get('username') || 'jdoe';
+    }
+    async function verify() {
+      const otp = document.getElementById('otp').value;
+      const res = await fetch('/verify-otp', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: `username=${getUsername()}&otp=${otp}`
+      });
+      document.getElementById('result').textContent = await res.text();
+    }
+    async function resend() {
+      const res = await fetch('/resend-otp', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: `username=${getUsername()}`
+      });
+      document.getElementById('result').textContent = await res.text();
+    }
+  </script>
+</body>
+</html>

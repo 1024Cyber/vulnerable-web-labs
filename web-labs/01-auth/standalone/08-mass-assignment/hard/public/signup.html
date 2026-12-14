@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Sign Up</title>
+<style>body{font-family:sans-serif;max-width:450px;margin:80px auto;} input{display:block;width:100%;padding:8px;margin-bottom:12px;box-sizing:border-box;} button{padding:8px 16px;}</style>
+</head>
+<body>
+  <h1>Create Account</h1>
+  <p>This is a plain form-urlencoded signup. Role defaults to "user" if you don't specify one — the form doesn't expose a role selector.</p>
+  <form method="POST" action="/api/signup">
+    <input type="text" name="username" placeholder="username">
+    <input type="password" name="password" placeholder="password">
+    <button type="submit">Sign Up</button>
+  </form>
+</body>
+</html>

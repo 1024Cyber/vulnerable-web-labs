@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>OTP</title>
+<style>body{font-family:sans-serif;max-width:400px;margin:80px auto;}
+input{display:block;width:100%;padding:8px;margin-bottom:12px;box-sizing:border-box;}
+button{padding:8px 16px;}</style></head>
+<body>
+  <h1>Enter OTP</h1>
+  <form method="POST" action="/verify-otp">
+    <input type="hidden" name="username" id="user">
+    <input type="hidden" name="device_token" id="dt">
+    <input type="text" name="otp" placeholder="Enter 4-digit code">
+    <button type="submit">Verify</button>
+  </form>
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    document.getElementById("user").value = p.get("user") || "jdoe";
+    document.getElementById("dt").value = p.get("device_token") || "default";
+  </script>
+</body></html>

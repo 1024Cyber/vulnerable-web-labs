@@ -1,0 +1,11 @@
+{
+  "name": "mass-assignment-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 01-auth :: Mass Assignment via HTTP Parameter Pollution (Hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

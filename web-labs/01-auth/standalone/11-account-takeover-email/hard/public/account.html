@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Account Settings</title>
+<style>body{font-family:sans-serif;max-width:450px;margin:80px auto;} input{display:block;width:100%;padding:8px;margin-bottom:12px;box-sizing:border-box;} button{padding:8px 16px;}</style>
+</head>
+<body>
+  <h1>Account Settings</h1>
+  <p>Current email: <span id="currentEmail">(loading...)</span></p>
+  <form id="changeEmailForm">
+    <label>New email</label>
+    <input type="text" id="newEmail" placeholder="new email">
+    <button type="button" onclick="changeEmail()">Change email</button>
+  </form>
+  <pre id="result"></pre>
+  <script>
+    async function loadEmail() {
+      const res = await fetch('/whoami-email');
+      if (res.ok) {
+        const data = await res.json();
+        document.getElementById('currentEmail').textContent = data.email;
+      } else {
+        document.getElementById('currentEmail').textContent = '(not logged in — visit /simulate-victim-session first)';
+      }
+    }
+    async function changeEmail() {
+      const newEmail = document.getElementById('newEmail').value;
+      const res = await fetch('/account/change-email', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: `newEmail=${encodeURIComponent(newEmail)}`
+      });
+      document.getElementById('result').textContent = await res.text();
+      loadEmail();
+    }
+    loadEmail();
+  </script>
+</body>
+</html>

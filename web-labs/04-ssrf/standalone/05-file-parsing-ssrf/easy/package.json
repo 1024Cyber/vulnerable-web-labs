@@ -1,0 +1,11 @@
+{
+  "name": "ssrf-file-parsing-easy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 04-ssrf :: SSRF via File Parsing (XXE) — Easy",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

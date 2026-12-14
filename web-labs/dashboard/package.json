@@ -1,0 +1,11 @@
+{
+  "name": "web-labs-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: Central Dashboard — start/stop any lab from a single UI",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

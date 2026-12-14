@@ -1,0 +1,11 @@
+{
+  "name": "bl-01-price-quantity-manipulation-medium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 08-business-logic :: 01-price-quantity-manipulation (medium)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

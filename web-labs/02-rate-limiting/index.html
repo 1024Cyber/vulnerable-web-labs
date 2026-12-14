@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>web-labs :: 02-rate-limiting</title>
+  <style>
+    body { font-family: sans-serif; max-width: 850px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; }
+    h1 { border-bottom: 2px solid #30363d; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #30363d; }
+    th { background: #161b22; color: #8b949e; }
+    .easy { color: #3fb950; font-weight: bold; }
+    .medium { color: #d29922; font-weight: bold; }
+    .hard { color: #f85149; font-weight: bold; }
+    .boss { color: #bf91f3; font-weight: bold; }
+    a { color: #388bfd; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #161b22; padding: 2px 5px; border-radius: 3px; font-size: 0.9em; }
+    p { color: #8b949e; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>web-labs :: 02-rate-limiting</h1>
+  <p>Start labs from the dashboard (<code>./start.sh</code> → <a href="http://localhost:9999">localhost:9999</a>) then use the links below to open them.</p>
+
+  <table>
+    <tr><th>Lab</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>
+    <tr>
+      <td>01 — Login / Credential Stuffing</td>
+      <td><a class="easy" href="http://localhost:10001/login">10001</a></td>
+      <td><a class="medium" href="http://localhost:10002/login">10002</a></td>
+      <td><a class="hard" href="http://localhost:10003/login">10003</a></td>
+    </tr>
+    <tr>
+      <td>02 — OTP Brute Force</td>
+      <td><a class="easy" href="http://localhost:10101/login">10101</a></td>
+      <td><a class="medium" href="http://localhost:10102/login">10102</a></td>
+      <td><a class="hard" href="http://localhost:10103/login">10103</a></td>
+    </tr>
+    <tr>
+      <td>03 — Password Reset Exhaustion</td>
+      <td><a class="easy" href="http://localhost:10201/forgot">10201</a></td>
+      <td><a class="medium" href="http://localhost:10202/forgot">10202</a></td>
+      <td><a class="hard" href="http://localhost:10203/forgot">10203</a></td>
+    </tr>
+    <tr>
+      <td>04 — Registration Spam</td>
+      <td><a class="easy" href="http://localhost:10301/signup">10301</a></td>
+      <td><a class="medium" href="http://localhost:10302/signup">10302</a></td>
+      <td><a class="hard" href="http://localhost:10303/signup">10303</a></td>
+    </tr>
+    <tr>
+      <td>05 — API / GraphQL Batching</td>
+      <td><a class="easy" href="http://localhost:10401/">10401</a></td>
+      <td><a class="medium" href="http://localhost:10402/">10402</a></td>
+      <td><a class="hard" href="http://localhost:10403/">10403</a></td>
+    </tr>
+    <tr>
+      <td>06 — Race Condition</td>
+      <td><a class="easy" href="http://localhost:10501/">10501</a></td>
+      <td><a class="medium" href="http://localhost:10502/">10502</a></td>
+      <td><a class="hard" href="http://localhost:10503/">10503</a></td>
+    </tr>
+    <tr>
+      <td>07 — Distributed Bypass</td>
+      <td><a class="easy" href="http://localhost:10601/login">10601</a></td>
+      <td><a class="medium" href="http://localhost:10602/login">10602</a></td>
+      <td><a class="hard" href="http://localhost:10603/login">10603</a></td>
+    </tr>
+    <tr>
+      <td><b>★ Boss — ThrottleBank</b></td>
+      <td colspan="3"><a class="boss" href="http://localhost:10000/">10000</a> — credential stuffing → OTP brute → TOCTOU race</td>
+    </tr>
+  </table>
+
+  <p>Each lab has its own <code>README.md</code> with objective, hints, curl commands, and root-cause explanation.</p>
+</body>
+</html>

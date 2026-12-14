@@ -1,0 +1,11 @@
+{
+  "name": "password-reset-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 01-auth :: Password Reset Poisoning via X-Forwarded-Host (Hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

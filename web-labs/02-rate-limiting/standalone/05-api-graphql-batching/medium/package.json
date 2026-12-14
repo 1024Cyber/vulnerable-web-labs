@@ -1,0 +1,9 @@
+{
+  "name": "rate-limit-05-api-graphql-batching-medium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 02-rate-limiting :: 05-api-graphql-batching (medium)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}

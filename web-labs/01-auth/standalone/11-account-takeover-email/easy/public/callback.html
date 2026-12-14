@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Completing sign-in...</title>
+<style>body{font-family:sans-serif;max-width:500px;margin:80px auto;} input{display:block;width:100%;padding:8px;margin-bottom:12px;box-sizing:border-box;} button{padding:8px 16px;}</style>
+</head>
+<body>
+  <h1>Completing sign-in</h1>
+  <p>Your access token: <code id="token"></code></p>
+  <p>Profile fetched from provider (editable here only because this is a lab — in the real bug, this step happens silently via an intercepted request):</p>
+  <form id="completeForm">
+    <label>Email</label>
+    <input type="text" id="email" value="">
+    <button type="button" onclick="complete()">Complete login</button>
+  </form>
+  <pre id="result"></pre>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('access_token');
+    document.getElementById('token').textContent = token;
+    // In a real (non-buggy) app this would come from a genuine server-side
+    // call to the provider's userinfo endpoint. Here it's just a stand-in.
+    document.getElementById('email').value = 'you@example.com';
+
+    async function complete() {
+      const email = document.getElementById('email').value;
+      const res = await fetch('/complete-login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/x-www-form-urlencoded'},
+        body: `access_token=${token}&email=${encodeURIComponent(email)}`
+      });
+      document.getElementById('result').textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "bl-02-coupon-discount-abuse-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 08-business-logic :: 02-coupon-discount-abuse (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

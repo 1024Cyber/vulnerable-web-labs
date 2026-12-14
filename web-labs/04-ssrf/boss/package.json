@@ -1,0 +1,11 @@
+{
+  "name": "cloudvault-boss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 04-ssrf :: CloudVault (boss) — blocklist bypass + cloud metadata theft + webhook TOCTOU persistence chain",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

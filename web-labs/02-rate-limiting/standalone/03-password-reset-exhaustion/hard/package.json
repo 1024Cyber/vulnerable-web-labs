@@ -1,0 +1,9 @@
+{
+  "name": "rate-limit-03-password-reset-exhaustion-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 02-rate-limiting :: 03-password-reset-exhaustion (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}

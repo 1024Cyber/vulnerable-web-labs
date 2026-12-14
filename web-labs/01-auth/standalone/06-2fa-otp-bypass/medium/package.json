@@ -1,0 +1,11 @@
+{
+  "name": "otp-bypass-medium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 01-auth :: 2FA/OTP Bypass via Resend (Medium)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

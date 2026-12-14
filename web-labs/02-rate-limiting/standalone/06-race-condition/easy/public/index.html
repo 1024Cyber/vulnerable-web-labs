@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Coupon Lab</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:60px auto;}
+button{padding:8px 16px;margin:4px;}</style></head>
+<body>
+<h1>Race Condition — Coupon Redemption</h1>
+<p>Coupon <strong>SAVE50</strong> is supposed to be single-use. Redeem it twice.</p>
+<p>Use <code>POST /api/redeem</code> body: <code>code=SAVE50&user=attacker</code></p>
+<p>Status: <a href="/api/status">/api/status</a></p>
+<button onclick="redeem()">Redeem SAVE50 (single)</button>
+<button onclick="race()">Race it (10 parallel)</button>
+<pre id="r"></pre>
+<script>
+async function redeem(){
+  const r=await fetch('/api/redeem',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'code=SAVE50&user=attacker'});
+  document.getElementById('r').textContent=JSON.stringify(await r.json(),null,2);
+}
+async function race(){
+  const results=await Promise.all(Array.from({length:10},()=>
+    fetch('/api/redeem',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'code=SAVE50&user=attacker'}).then(r=>r.json())
+  ));
+  document.getElementById('r').textContent=JSON.stringify(results,null,2);
+}
+</script>
+</body></html>

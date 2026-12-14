@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Trial Lab</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:60px auto;}
+input,button{padding:8px;margin:4px;}</style></head>
+<body>
+<h1>Race Condition — Free Trial Claim</h1>
+<p>Login as jdoe/letmein, then claim your one free trial. Race it to claim multiple times.</p>
+<button onclick="login()">Login (jdoe/letmein)</button>
+<button onclick="claim()">Claim trial (single)</button>
+<button onclick="race()">Race 15 claims in parallel</button>
+<a href="/api/status">Status</a>
+<pre id="r"></pre>
+<script>
+async function login(){
+  const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'username=jdoe&password=letmein'});
+  document.getElementById('r').textContent=JSON.stringify(await r.json(),null,2);
+}
+async function claim(){
+  const r=await fetch('/api/claim-trial',{method:'POST'});
+  document.getElementById('r').textContent=JSON.stringify(await r.json(),null,2);
+}
+async function race(){
+  const results=await Promise.all(Array.from({length:15},()=>fetch('/api/claim-trial',{method:'POST'}).then(r=>r.json())));
+  document.getElementById('r').textContent=JSON.stringify(results,null,2);
+}
+</script>
+</body></html>

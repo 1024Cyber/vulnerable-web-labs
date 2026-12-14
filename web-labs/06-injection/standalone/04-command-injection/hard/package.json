@@ -1,0 +1,11 @@
+{
+  "name": "inj-command-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 06-injection :: 04-command-injection (hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

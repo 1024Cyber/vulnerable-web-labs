@@ -1,0 +1,14 @@
+{
+  "name": "inj-sqli-union-medium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 06-injection :: 01-sql-injection-union (medium)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "sql.js": "^1.10.3"
+  }
+}

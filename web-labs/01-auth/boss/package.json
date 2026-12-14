@@ -1,0 +1,13 @@
+{
+  "name": "socialconnect-boss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 01-auth :: SocialConnect (boss) — chained auth bugs",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cookie-parser": "^1.4.6",
+    "sql.js": "^1.10.3"
+  }
+}

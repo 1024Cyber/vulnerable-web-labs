@@ -1,0 +1,11 @@
+{
+  "name": "ssrf-basic-medium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 04-ssrf :: Basic SSRF — Medium",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

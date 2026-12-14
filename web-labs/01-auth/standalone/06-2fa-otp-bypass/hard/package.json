@@ -1,0 +1,11 @@
+{
+  "name": "otp-bypass-hard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 01-auth :: 2FA/OTP Not Bound To User (Hard)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

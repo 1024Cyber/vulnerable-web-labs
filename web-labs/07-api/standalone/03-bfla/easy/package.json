@@ -1,0 +1,11 @@
+{
+  "name": "api-03-bfla-easy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "web-labs :: 07-api :: 03-bfla (easy)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

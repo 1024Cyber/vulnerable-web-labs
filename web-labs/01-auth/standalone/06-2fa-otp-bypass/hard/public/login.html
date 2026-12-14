@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecurePortal — Login with Code</title>
+  <style>
+    body { font-family: sans-serif; max-width: 450px; margin: 80px auto; }
+    input { display: block; width: 100%; padding: 8px; margin-bottom: 12px; box-sizing: border-box; }
+    button { padding: 8px 16px; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Login with Code</h1>
+  <p>Known usernames on this system: <code>jdoe</code>, <code>admin</code>. This lab is passwordless — request a code for your own account (jdoe), then figure out the rest.</p>
+
+  <h3>1. Request a code</h3>
+  <form method="POST" action="/request-login-code">
+    <input type="text" name="username" placeholder="username" value="jdoe">
+    <button type="submit">Request code</button>
+  </form>
+
+  <h3>2. Verify a code</h3>
+  <form method="POST" action="/verify-login-code">
+    <input type="text" name="username" placeholder="username">
+    <input type="text" name="code" placeholder="4-digit code">
+    <button type="submit">Verify</button>
+  </form>
+</body>
+</html>
