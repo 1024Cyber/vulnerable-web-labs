@@ -101,4 +101,4 @@ Chain: credential stuffing → OTP brute force → TOCTOU race on transfer → d
 - No database, no services, no config — every lab is completely self-contained
 
 ---
-If you enjoyed playing with this labs or for collab reach out to me on X: x.com/1024cyber or mail: 1024.labz@proton.me
+If you enjoyed playing with this labs or for collab reach out to me on X: https://x.com/1024cyber or mail: 1024.labz@proton.me
