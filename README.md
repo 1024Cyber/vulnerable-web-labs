@@ -99,3 +99,6 @@ Chain: credential stuffing → OTP brute force → TOCTOU race on transfer → d
 - Node.js ≥ 18
 - Python 3 (for companion scripts in labs 7, 9, 10 and race condition exploit examples)
 - No database, no services, no config — every lab is completely self-contained
+
+---
+If you enjoyed playing with this labs or for collab reach out to me on X: x.com/1024cyber or mail: 1024.labz@proton.me
