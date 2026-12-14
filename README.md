@@ -1,11 +1,15 @@
 # 🕸️ web-labs — Web Security Training Labs (Bug Bounty Prep)
 
-Self-hosted, realistic vulnerable web apps. No Docker. No DVWA. Real bugs from real disclosed reports.
+Self-hosted, realistic vulnerable web apps. No Docker. Real bugs from real disclosed reports.
+
+> [!WARNING]
+> **Spoilers ahead!** To challenge yourself fully, don't peek at [SOLVING-GUIDE.md](SOLVING-GUIDE.md) until you've given each lab a real try.
 
 ## Quick Start
 
 ```bash
-cd web-labs
+clone this repo: git clone https://github.com/1024Cyber/vulnerable-web-labs.git
+cd vulnerable-web-labs
 chmod +x start.sh
 ./start.sh
 ```
@@ -14,6 +18,16 @@ Open `http://localhost:9999` — start and stop any lab with one click.
 
 **Burp Suite:** proxy your browser through `127.0.0.1:8080` before starting any lab.
 
+### Seeing lab traffic in Burp Suite
+
+Browsers usually skip the proxy for `localhost`, so use a custom hostname:
+
+```bash
+grep -qw vulnerable-web-labs /etc/hosts || echo "127.0.0.1 vulnerable-web-labs" | sudo tee -a /etc/hosts
+```
+Then open http://vulnerable-web-labs:9999
+
+> Each of the lab when started on a new tab auto redirects to `localhost`. so manually change it so request shows up in burp.
 ---
 
 ## Categories
